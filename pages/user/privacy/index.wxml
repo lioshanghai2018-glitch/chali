@@ -1,0 +1,69 @@
+<view class="page">
+  <view class="top-bar">
+    <view class="back-btn" bindtap="goBack">
+      <view class="back-arrow"></view>
+    </view>
+    <text class="page-title">隐私锁设置</text>
+  </view>
+
+  <view class="content">
+    <!-- 启用隐私锁 -->
+    <view class="card">
+      <view class="setting-row">
+        <view class="setting-left">
+          <view class="setting-info">
+            <text class="setting-title">启用隐私锁</text>
+            <text class="setting-desc">开启后，每次打开礼金簿需要输入密码</text>
+          </view>
+        </view>
+        <switch checked="{{privacyEnabled}}" bindchange="onTogglePrivacy" color="#D4A853" />
+      </view>
+    </view>
+
+    <!-- 设置密码（仅开关开启时显示） -->
+    <view class="card" wx:if="{{privacyEnabled && !hasPassword}}">
+      <view class="section-title">设置密码</view>
+      <view class="form-item">
+        <text class="form-label">密码</text>
+        <input class="form-input" type="number" maxlength="6" password placeholder="请输入6位数字密码" value="{{password}}" bindinput="onPasswordInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">确认密码</text>
+        <input class="form-input" type="number" maxlength="6" password placeholder="请再次输入密码" value="{{confirmPassword}}" bindinput="onConfirmPasswordInput" />
+      </view>
+      <text class="tip-text">建议设置6位数字密码</text>
+      <view class="save-btn" bindtap="onSavePassword">
+        <text>保存密码</text>
+      </view>
+    </view>
+
+    <!-- 修改密码（仅已设置密码时显示） -->
+    <view class="card" wx:if="{{hasPassword}}">
+      <view class="section-title">修改密码</view>
+      <view class="form-item">
+        <text class="form-label">当前密码</text>
+        <input class="form-input" type="number" maxlength="6" password placeholder="请输入当前密码" value="{{currentPassword}}" bindinput="onCurrentPasswordInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">新密码</text>
+        <input class="form-input" type="number" maxlength="6" password placeholder="请输入新密码" value="{{newPassword}}" bindinput="onNewPasswordInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">确认新密码</text>
+        <input class="form-input" type="number" maxlength="6" password placeholder="请再次输入新密码" value="{{confirmNewPassword}}" bindinput="onConfirmNewPasswordInput" />
+      </view>
+      <view class="save-btn" bindtap="onChangePassword">
+        <text>确认修改</text>
+      </view>
+    </view>
+
+    <!-- 关闭隐私锁（仅已设置密码时显示） -->
+    <view class="card" wx:if="{{hasPassword}}">
+      <view class="section-title">关闭隐私锁</view>
+      <text class="setting-desc">关闭后需输入当前密码确认</text>
+      <view class="save-btn danger" bindtap="onClosePrivacy">
+        <text>关闭隐私锁</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,64 @@
+<view class="page">
+  <!-- 顶部 -->
+  <view class="top-bar">
+    <view class="back-btn" bindtap="navigateBack">
+      <view class="back-arrow"></view>
+    </view>
+    <text class="page-title">语音录入</text>
+    <view class="book-selector" bindtap="toggleBookPicker">
+      <text class="selected-book">{{selectedBook.title}}</text>
+      <view class="dropdown-arrow"></view>
+    </view>
+  </view>
+
+  <!-- 录音按钮 -->
+  <view class="record-section">
+    <view class="record-btn {{isRecording ? 'recording' : ''}}" bindtap="onRecordStart" bindtouchend="onRecordEnd">
+      <view class="mic-icon"></view>
+    </view>
+    <text class="record-hint">{{isRecording ? '松开结束' : '按住说话'}}</text>
+  </view>
+
+  <!-- 示例提示 -->
+  <view class="examples">
+    <text class="example-text">"张三随了五百"</text>
+    <text class="example-text">"李四随礼三百，王五随礼一千"</text>
+  </view>
+
+  <!-- 识别结果 -->
+  <view class="results-section" wx:if="{{voiceResults.length > 0}}">
+    <view class="section-title">识别结果</view>
+    <view class="results-list card">
+      <block wx:for="{{voiceResults}}" wx:key="id">
+        <view class="result-row">
+          <text class="result-name">{{item.name}}</text>
+          <text class="result-amount">¥{{item.amount}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 手动补充按钮 -->
+  <view class="supplement-btn" bindtap="onManualSupplement">
+    <view class="edit-icon"></view>
+    手动补充
+  </view>
+
+  <!-- 底部保存按钮 -->
+  <view class="bottom-action">
+    <view class="btn-primary" bindtap="onSave">保存到{{selectedBook.title}}</view>
+  </view>
+
+  <!-- 簿选择弹窗 -->
+  <view class="picker-mask {{showBookPicker ? 'show' : ''}}" bindtap="toggleBookPicker">
+    <view class="picker-content" catchtap="noop">
+      <view class="picker-title">选择礼金簿</view>
+      <block wx:for="{{books}}" wx:key="id">
+        <view class="picker-item {{selectedBook.id === item.id ? 'selected' : ''}}" bindtap="selectBook" data-book="{{item}}">
+          <text>{{item.title}}</text>
+          <view class="check-icon" wx:if="{{selectedBook.id === item.id}}"></view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

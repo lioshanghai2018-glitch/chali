@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "record-modal": "/components/record-modal/index"
+  },
+  "navigationBarTitleText": "查礼"
+}

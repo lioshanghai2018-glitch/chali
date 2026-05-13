@@ -1,0 +1,161 @@
+<view class="container">
+  <!-- 用户头部 -->
+  <view class="user-header card" bindtap="goMembership">
+    <view class="avatar"></view>
+    <view class="user-info">
+      <text class="user-name">亲爱的用户</text>
+      <view class="user-badge">
+        <text class="badge-vip" wx:if="{{isVip}}">会员</text>
+        <text class="badge-free" wx:else>非会员</text>
+      </view>
+    </view>
+    <view class="user-upgrade">
+      <text class="upgrade-text">{{isVip ? '续费管理' : '开通会员'}}</text>
+      <view class="icon-arrow-right-sm"></view>
+    </view>
+  </view>
+
+  <!-- 会员卡片 -->
+  <view class="member-card card" wx:if="{{isVip}}" bindtap="goMembership">
+    <view class="member-info-row">
+      <text class="member-label">会员状态</text>
+      <text class="member-value">有效</text>
+    </view>
+    <view class="member-info-row">
+      <text class="member-label">到期时间</text>
+      <text class="member-value">{{expireDate}}</text>
+    </view>
+    <view class="member-actions">
+      <view class="action-btn-primary" bindtap="goInvite">
+        <text>邀请好友</text>
+      </view>
+      <view class="action-btn-secondary" bindtap="goMembership">
+        <text>续费</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 隐私锁 -->
+  <view class="card" bindtap="goPrivacy">
+    <view class="setting-row">
+      <view class="setting-left">
+        <view class="icon-lock"></view>
+        <view class="setting-info">
+          <text class="setting-title">隐私锁</text>
+          <text class="setting-desc">开启后查看礼簿需输入密码</text>
+        </view>
+      </view>
+      <view class="setting-right">
+        <text class="setting-status {{privacyEnabled ? 'active' : ''}}">{{privacyEnabled ? '已开启' : '未开启'}}</text>
+        <view class="icon-arrow-right-sm"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 权益说明 -->
+  <view class="benefits-card card">
+    <text class="benefits-title">会员权益</text>
+    <view class="benefits-list">
+      <view class="benefit-item">
+        <text class="benefit-icon">∞</text>
+        <view class="benefit-text">
+          <text class="benefit-title">无限簿册</text>
+          <text class="benefit-desc">随记随建不封顶</text>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">☁</text>
+        <view class="benefit-text">
+          <text class="benefit-title">云端备份</text>
+          <text class="benefit-desc">换手机数据不丢</text>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">✉</text>
+        <view class="benefit-text">
+          <text class="benefit-title">办事通知</text>
+          <text class="benefit-desc">生成邀请卡分享亲友</text>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">♦</text>
+        <view class="benefit-text">
+          <text class="benefit-title">宴席提醒</text>
+          <text class="benefit-desc">提前提醒不忘随礼</text>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">☰</text>
+        <view class="benefit-text">
+          <text class="benefit-title">人情账本</text>
+          <text class="benefit-desc">跨簿统计回礼有数</text>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">🎤</text>
+        <view class="benefit-text">
+          <text class="benefit-title">语音查礼</text>
+          <text class="benefit-desc">说句话就能查记录</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部功能 -->
+  <view class="card bottom-links">
+    <view class="link-item" bindtap="onHelp">
+      <text class="link-text">使用帮助</text>
+      <view class="icon-arrow-right-sm"></view>
+    </view>
+    <view class="link-item" bindtap="onContact">
+      <text class="link-text">联系客服</text>
+      <view class="icon-arrow-right-sm"></view>
+    </view>
+    <view class="link-item" bindtap="onAbout">
+      <text class="link-text">关于我们</text>
+      <view class="icon-arrow-right-sm"></view>
+    </view>
+  </view>
+
+  <!-- 密码弹窗 -->
+  <view class="password-modal-mask {{showPasswordModal ? 'show' : ''}}">
+    <view class="password-modal">
+      <view class="modal-header">
+        <text class="modal-title">请输入密码</text>
+      </view>
+      <view class="password-dots">
+        <view class="dot-item {{password.length >= 1 ? 'filled' : ''}}"></view>
+        <view class="dot-item {{password.length >= 2 ? 'filled' : ''}}"></view>
+        <view class="dot-item {{password.length >= 3 ? 'filled' : ''}}"></view>
+        <view class="dot-item {{password.length >= 4 ? 'filled' : ''}}"></view>
+        <view class="dot-item {{password.length >= 5 ? 'filled' : ''}}"></view>
+        <view class="dot-item {{password.length >= 6 ? 'filled' : ''}}"></view>
+      </view>
+      <view class="error-hint" wx:if="{{showPasswordError}}">密码错误，请重试</view>
+      <view class="keyboard">
+        <view class="keyboard-row">
+          <view class="key-item" bindtap="onKeyTap" data-key="1">1</view>
+          <view class="key-item" bindtap="onKeyTap" data-key="2">2</view>
+          <view class="key-item" bindtap="onKeyTap" data-key="3">3</view>
+        </view>
+        <view class="keyboard-row">
+          <view class="key-item" bindtap="onKeyTap" data-key="4">4</view>
+          <view class="key-item" bindtap="onKeyTap" data-key="5">5</view>
+          <view class="key-item" bindtap="onKeyTap" data-key="6">6</view>
+        </view>
+        <view class="keyboard-row">
+          <view class="key-item" bindtap="onKeyTap" data-key="7">7</view>
+          <view class="key-item" bindtap="onKeyTap" data-key="8">8</view>
+          <view class="key-item" bindtap="onKeyTap" data-key="9">9</view>
+        </view>
+        <view class="keyboard-row">
+          <view class="key-item key-empty"></view>
+          <view class="key-item" bindtap="onKeyTap" data-key="0">0</view>
+          <view class="key-item key-delete" bindtap="onKeyDelete">
+            <text class="delete-text">删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

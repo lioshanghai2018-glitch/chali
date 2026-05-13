@@ -1,0 +1,62 @@
+<view class="page">
+  <!-- 顶部搜索信息 -->
+  <view class="search-header">
+    <view class="back-btn" bindtap="navigateBack">
+      <view class="back-arrow"></view>
+    </view>
+    <text class="search-name">{{searchName}}</text>
+  </view>
+
+  <!-- 收礼区 -->
+  <view class="record-section" wx:if="{{receiveList.length > 0}}">
+    <view class="section-title-bar receive">
+      <text class="section-label">收礼</text>
+      <text class="section-count">他给你随了 {{receiveList.length}}次 共</text>
+      <text class="amount-gold">¥{{receiveTotal}}</text>
+    </view>
+    <view class="record-list">
+      <block wx:for="{{receiveList}}" wx:key="id">
+        <view class="record-row">
+          <text class="record-book">{{item.remark || '结婚簿'}}</text>
+          <text class="record-date">{{item.date}}</text>
+          <text class="record-amount">¥{{item.amount}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 随礼区 -->
+  <view class="record-section" wx:if="{{giveList.length > 0}}">
+    <view class="section-title-bar give">
+      <text class="section-label">随礼</text>
+      <text class="section-count">你给他随了 {{giveList.length}}次 共</text>
+      <text class="amount-give">¥{{giveTotal}}</text>
+    </view>
+    <view class="record-list">
+      <block wx:for="{{giveList}}" wx:key="id">
+        <view class="record-row">
+          <text class="record-book">{{item.remark || '随礼'}}</text>
+          <text class="record-date">{{item.date}}</text>
+          <text class="record-amount give">¥{{item.amount}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 无结果 -->
+  <view class="empty-state" wx:if="{{receiveList.length === 0 && giveList.length === 0}}">
+    <view class="empty-icon">
+      <view class="empty-circle"></view>
+      <view class="empty-question">?</view>
+    </view>
+    <text class="empty-text">未找到「{{searchName}}」的记录</text>
+  </view>
+
+  <!-- 语音播报按钮 -->
+  <view class="bottom-action" wx:if="{{receiveList.length > 0 || giveList.length > 0}}">
+    <view class="btn-primary" bindtap="onSpeakTap">
+      <view class="speaker-icon"></view>
+      语音播报
+    </view>
+  </view>
+</view>

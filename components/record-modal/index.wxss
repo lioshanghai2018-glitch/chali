@@ -1,0 +1,155 @@
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0);
+  z-index: 1000;
+  pointer-events: none;
+  transition: background 0.3s;
+}
+
+.modal-mask.show {
+  background: rgba(0,0,0,0.5);
+  pointer-events: auto;
+}
+
+.modal-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 40rpx 32rpx;
+  padding-bottom: calc(80rpx + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  transition: transform 0.3s;
+  max-height: 60vh;
+  overflow: hidden;
+}
+
+.modal-mask.show .modal-content {
+  transform: translateY(0);
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.modal-options {
+  display: flex;
+  justify-content: space-around;
+  padding: 20rpx 0;
+}
+
+.option-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 150rpx;
+}
+
+.option-icon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 24rpx;
+  background: #F5F0EB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.option-text {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.icon-camera {
+  position: relative;
+}
+
+.camera-body {
+  width: 48rpx;
+  height: 36rpx;
+  border: 4rpx solid #8B4513;
+  border-radius: 8rpx;
+  background: #FFFFFF;
+  position: relative;
+}
+
+.camera-lens {
+  position: absolute;
+  width: 16rpx;
+  height: 16rpx;
+  border: 3rpx solid #8B4513;
+  border-radius: 50%;
+  background: #F5F0EB;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.icon-edit {
+  position: relative;
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.pen-body {
+  width: 6rpx;
+  height: 32rpx;
+  background: #8B4513;
+  border-radius: 2rpx;
+  transform: rotate(-45deg);
+  position: absolute;
+  top: 2rpx;
+  left: 18rpx;
+}
+
+.pen-tip {
+  position: absolute;
+  bottom: 4rpx;
+  left: 16rpx;
+  width: 0;
+  height: 0;
+  border-left: 5rpx solid transparent;
+  border-right: 5rpx solid transparent;
+  border-top: 10rpx solid #8B4513;
+  transform: rotate(-45deg);
+}
+
+.icon-voice {
+  position: relative;
+  width: 36rpx;
+  height: 48rpx;
+}
+
+.mic-body {
+  width: 20rpx;
+  height: 30rpx;
+  background: #8B4513;
+  border-radius: 10rpx;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.mic-stand {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24rpx;
+  height: 12rpx;
+  border: 4rpx solid #8B4513;
+  border-top: none;
+  border-radius: 0 0 12rpx 12rpx;
+}

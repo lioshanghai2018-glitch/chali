@@ -1,0 +1,44 @@
+<view class="page">
+  <!-- 顶部说明 -->
+  <view class="header-section">
+    <text class="header-title">邀请好友</text>
+    <text class="header-desc">分享邀请码，新人兑换21天会员，你得7天会员</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+  </view>
+
+  <!-- 邀请码卡片 -->
+  <view class="codes-list" wx:elif="{{inviteCodes.length > 0}}">
+    <view class="code-card" wx:for="{{inviteCodes}}" wx:key="code">
+      <view class="code-info">
+        <text class="code-value {{item.status === 'used' ? 'used' : ''}}">{{item.code}}</text>
+        <text class="code-status" wx:if="{{item.status === 'unused'}}">未使用</text>
+        <text class="code-status used" wx:elif="{{item.status === 'used'}}">已使用 · {{item.usedBy}}</text>
+      </view>
+      <view class="code-action" wx:if="{{item.status === 'unused'}}" bindtap="onCopyCode" data-code="{{item.code}}">
+        <text>复制</text>
+      </view>
+      <view class="code-action claim {{item.rewardClaimed ? 'claimed' : ''}}" wx:elif="{{item.status === 'used'}}" bindtap="onClaimReward" data-index="{{index}}">
+        <text>{{item.rewardClaimed ? '已领取' : '领取7天会员'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-tip" wx:elif="{{!loading}}">
+    <text>暂无可用邀请码</text>
+  </view>
+
+  <!-- 底部分享按钮 -->
+  <view class="share-btn" bindtap="onShare">
+    <text class="share-btn-text">分享给好友</text>
+  </view>
+
+  <!-- 底部说明 -->
+  <view class="footer-tip">
+    <text>每个邀请码有效期21天，被兑换后你可获得7天会员</text>
+  </view>
+</view>

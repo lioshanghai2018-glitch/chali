@@ -1,0 +1,69 @@
+/* 全局CSS变量 */
+page {
+  --color-primary: #2C3E50;
+  --color-primary-light: #34495E;
+  --color-receive: #D4A853;
+  --color-give: #2C3E50;
+  --color-bg: #F8F6F2;
+  --color-card: #FFFFFF;
+  --color-gold: #D4A853;
+  --color-text: #333333;
+  --color-text-sub: #999999;
+  --color-danger: #C0392B;
+  --color-warning: #F5A623;
+  --color-divider: #F0E8E0;
+  --radius-btn: 48rpx;
+  --height-btn: 88rpx;
+  background-color: var(--color-bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--color-text);
+}
+
+/* 全局工具类 */
+.container {
+  padding: 24rpx;
+}
+
+.card {
+  background: var(--color-card);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2C3E50, #34495E);
+  color: #FFFFFF;
+  border-radius: var(--radius-btn);
+  height: var(--height-btn);
+  line-height: var(--height-btn);
+  font-size: 32rpx;
+  font-weight: bold;
+  text-align: center;
+  border: none;
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--color-primary);
+  border: 2rpx solid var(--color-primary);
+  border-radius: var(--radius-btn);
+  height: var(--height-btn);
+  line-height: var(--height-btn);
+  font-size: 32rpx;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--color-text);
+  margin-bottom: 20rpx;
+}
+
+.amount-gold {
+  color: var(--color-gold);
+  font-size: 36rpx;
+  font-weight: bold;
+}

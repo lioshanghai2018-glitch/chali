@@ -1,0 +1,39 @@
+<view class="page">
+  <!-- 顶部导航 -->
+  <view class="top-bar">
+    <view class="back-btn" bindtap="onBack">
+      <view class="back-arrow"></view>
+    </view>
+    <text class="page-title">兑换会员</text>
+  </view>
+
+  <!-- 说明文字 -->
+  <view class="intro-section">
+    <text class="intro-title">输入邀请码</text>
+    <text class="intro-desc">好友的邀请码可兑换21天会员</text>
+  </view>
+
+  <!-- 输入框 -->
+  <view class="input-section">
+    <input
+      class="code-input"
+      type="text"
+      placeholder="输入8位兑换码"
+      maxlength="8"
+      value="{{code}}"
+      bindinput="onCodeInput"
+    />
+    <text class="error-hint" wx:if="{{error}}">{{error}}</text>
+  </view>
+
+  <!-- 兑换按钮 -->
+  <view class="redeem-btn {{loading ? 'loading' : ''}}" bindtap="onRedeem">
+    <text class="btn-text">{{loading ? '兑换中...' : '立即兑换'}}</text>
+  </view>
+
+  <!-- 底部说明 -->
+  <view class="footer-tip">
+    <text>没有邀请码？</text>
+    <text class="link" bindtap="onTryFree">试用7天</text>
+  </view>
+</view>

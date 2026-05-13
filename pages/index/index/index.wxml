@@ -1,0 +1,209 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <view class="icon-search"></view>
+      <input class="search-input" placeholder="搜索姓名查礼金..." confirm-type="search" bindconfirm="onSearch" value="{{searchValue}}" />
+    </view>
+    <view class="search-mic" bindtap="onVoiceSearch">
+      <view class="icon-mic-small"></view>
+    </view>
+  </view>
+
+  <!-- 随礼记一笔 快捷入口 -->
+  <view class="gift-entry-card" bindtap="goGiftRecord">
+    <view class="gift-entry-left">
+      <view class="gift-entry-title">随礼记一笔</view>
+      <view class="gift-entry-sub">谁家办事，随了多少</view>
+    </view>
+    <view class="gift-entry-action">
+      <text class="gift-entry-btn-text">记一笔</text>
+      <view class="icon-arrow-right"></view>
+    </view>
+  </view>
+
+  <!-- 我的礼金簿 -->
+  <view class="section-title-row">
+    <text class="section-title">我的礼金簿</text>
+    <text class="section-more" bindtap="goAllBooks">查看全部</text>
+  </view>
+  <view class="book-list">
+    <view class="book-card card" wx:for="{{books}}" wx:key="id"
+    bindtap="goBookDetail" data-id="{{item.id}}"
+    bindlongpress="onBookLongPress" data-id="{{item.id}}" data-title="{{item.title}}" data-count="{{item.count}}">
+      <view class="book-info">
+        <text class="book-name">{{item.title}}</text>
+        <text class="book-date">{{item.date}}</text>
+      </view>
+      <view class="book-stats">
+        <text class="book-count">{{item.count}}人</text>
+        <text class="book-amount">{{item.total}}</text>
+        <view class="icon-arrow-right-sm"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 近期宴席 -->
+  <view class="section-title-row">
+    <text class="section-title">近期宴席</text>
+    <text class="section-more" bindtap="goCalendar">日历</text>
+  </view>
+  <view class="feast-list card">
+    <view class="feast-item" wx:for="{{calendars}}" wx:key="id" bindtap="onShowBanquet" data-id="{{item.id}}">
+      <view class="feast-left">
+        <text class="feast-name">{{item.name}}</text>
+        <text class="feast-type">{{getTypeName(item.type)}}</text>
+      </view>
+      <view class="feast-right">
+        <text class="feast-date">{{item.dateStr}}</text>
+        <text class="feast-location">{{item.location}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 浮动+号按钮 -->
+<view class="fab-btn" bindtap="toggleActionSheet">
+  <view class="fab-icon {{showActionSheet ? 'fab-rotate' : ''}}"></view>
+</view>
+
+<!-- +号弹窗 -->
+<view class="action-sheet-mask {{showActionSheet ? 'show' : ''}}" bindtap="toggleActionSheet"></view>
+<view class="action-sheet {{showActionSheet ? 'show' : ''}}">
+  <view class="action-sheet-title">选择操作</view>
+  <view class="action-sheet-items">
+    <view class="action-item" bindtap="goPhotoRecord">
+      <view class="action-icon icon-camera"></view>
+      <view class="action-text">
+        <text class="action-label">拍照记礼</text>
+        <text class="action-desc">拍照自动识别</text>
+      </view>
+    </view>
+    <view class="action-item" bindtap="goInviteCreate">
+      <view class="action-icon icon-edit"></view>
+      <view class="action-text">
+        <text class="action-label">办事通知</text>
+        <text class="action-desc">生成分享卡片</text>
+      </view>
+    </view>
+    <view class="action-item" bindtap="goNewBook">
+      <view class="action-icon icon-book"></view>
+      <view class="action-text">
+        <text class="action-label">新建礼簿</text>
+        <text class="action-desc">创建新礼簿</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 语音面板弹窗 -->
+<view class="voice-panel-mask {{showVoicePanel ? 'show' : ''}}" bindtap="hideVoicePanel"></view>
+<view class="voice-panel {{showVoicePanel ? 'show' : ''}}">
+  <view class="voice-panel-hint">请说指令</view>
+  <view class="voice-panel-examples">
+    <text>"查张三的礼金"</text>
+    <text>"李四随了500"</text>
+    <text>"下月15号王五搬家"</text>
+  </view>
+  <view class="voice-panel-mic">
+    <view class="voice-mic-btn">
+      <view class="icon-mic-white"></view>
+    </view>
+    <text class="voice-mic-text">正在聆听...</text>
+  </view>
+  <view class="voice-panel-manual" bindtap="onManualInput">
+    <text>也可以手动输入</text>
+  </view>
+  <view class="voice-panel-cancel" bindtap="hideVoicePanel">
+    <text>取消</text>
+  </view>
+</view>
+
+<!-- 宴席 Bottom Sheet -->
+<view class="bottom-sheet-mask {{showBottomSheet ? 'show' : ''}}" bindtap="closeBottomSheet"></view>
+<view class="bottom-sheet {{showBottomSheet ? 'show' : ''}}" catchtap="noop">
+  <!-- 拖动指示器 -->
+  <view class="drag-handle"></view>
+
+  <!-- 删除按钮 -->
+  <view class="sheet-delete" bindtap="onDeleteBanquet">
+    <text>删除</text>
+  </view>
+
+  <!-- 宴席信息头部 -->
+  <view class="sheet-header">
+    <text class="sheet-title">{{currentBanquet.name}}</text>
+    <view class="sheet-info-row">
+      <text class="sheet-info-item">{{getTypeName(currentBanquet.type)}}</text>
+      <text class="sheet-info-sep">·</text>
+      <text class="sheet-info-item">{{currentBanquet.date}}</text>
+    </view>
+    <view class="sheet-info-row" wx:if="{{currentBanquet.location}}">
+      <view class="sheet-info-icon"></view>
+      <text class="sheet-info-location">{{currentBanquet.location}}</text>
+    </view>
+  </view>
+
+  <view class="sheet-divider"></view>
+
+  <!-- 人情往来 -->
+  <view class="sheet-section-label">人情往来</view>
+  <view class="sheet-records">
+    <view class="record-row" wx:for="{{currentBanquet.records}}" wx:key="id">
+      <view class="record-left">
+        <view class="record-dir {{item.direction}}">
+          <text class="dir-label">{{item.direction === 'out' ? '出' : '收'}}</text>
+        </view>
+        <view class="record-names">
+          <text class="record-from">{{item.direction === 'out' ? '你' : currentBanquet.name}}</text>
+          <text class="record-arrow">→</text>
+          <text class="record-to">{{item.direction === 'out' ? currentBanquet.name : '你'}}</text>
+        </view>
+      </view>
+      <view class="record-right">
+        <text class="record-amount {{item.direction}}">¥{{item.amount}}</text>
+        <text class="record-date">{{item.dateStr}}</text>
+      </view>
+    </view>
+
+    <!-- 无记录提示 -->
+    <view class="records-empty" wx:if="{{currentBanquet.records.length === 0}}">
+      <text>暂无人情记录</text>
+    </view>
+  </view>
+
+  <!-- 差额 -->
+  <view class="sheet-balance" wx:if="{{currentBanquet.balance !== 0}}">
+    <text class="balance-label">人情差额：</text>
+    <text class="balance-value {{currentBanquet.balance > 0 ? 'positive' : 'negative'}}">
+      {{currentBanquet.balance > 0 ? '你多出了' : '你少出了'}} ¥{{currentBanquet.balance > 0 ? currentBanquet.balance : -currentBanquet.balance}}
+    </text>
+  </view>
+
+  <view class="sheet-divider"></view>
+
+  <!-- 底部按钮 -->
+  <view class="sheet-footer">
+    <view class="sheet-btn sheet-btn-light" bindtap="goToCalendar">
+      <text>日历中查看</text>
+    </view>
+    <view class="sheet-btn sheet-btn-dark" bindtap="addReminder">
+      <text>添加提醒</text>
+    </view>
+  </view>
+</view>
+
+<!-- 会员过期遮罩 -->
+<view class="expired-mask {{showExpiredMask ? 'show' : ''}}">
+  <view class="expired-content">
+    <text class="expired-title">继续使用查礼</text>
+    <text class="expired-price">¥6.9/月，每天2毛3</text>
+    <view class="expired-btn" bindtap="goMembership">
+      <text>立即续费</text>
+    </view>
+    <view class="expired-tips">
+      <text>体验期数据已保存</text>
+      <text>续费即可继续使用</text>
+    </view>
+  </view>
+</view>

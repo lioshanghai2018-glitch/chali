@@ -1,0 +1,17 @@
+<view class="tab-bar">
+  <view class="tab-item {{selected === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0" data-url="/pages/index/index/index">
+    <view class="tab-icon icon-hongbao"></view>
+    <text class="tab-text">查礼</text>
+  </view>
+
+  <view class="tab-item tab-center" bindtap="onVoiceTap">
+    <view class="center-btn">
+      <view class="icon-mic"></view>
+    </view>
+  </view>
+
+  <view class="tab-item {{selected === 2 ? 'active' : ''}}" bindtap="switchTab" data-index="2" data-url="/pages/user/index/index">
+    <view class="tab-icon icon-user"></view>
+    <text class="tab-text">我的</text>
+  </view>
+</view>

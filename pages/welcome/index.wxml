@@ -1,0 +1,62 @@
+<view class="page">
+  <!-- 背景纹理层 -->
+  <view class="bg-texture"></view>
+
+  <!-- 装饰性几何 -->
+  <view class="deco-geometric">
+    <view class="geo-circle geo-1"></view>
+    <view class="geo-circle geo-2"></view>
+    <view class="geo-line geo-line-1"></view>
+    <view class="geo-line geo-line-2"></view>
+  </view>
+
+  <!-- 主内容 -->
+  <view class="content">
+    <!-- Logo 书法区 -->
+    <view class="logo-zone">
+      <view class="logo-text">
+        <text class="char">查</text>
+        <text class="char-gap"> </text>
+        <text class="char">礼</text>
+      </view>
+      <view class="logo-stroke"></view>
+      <text class="logo-en">KEEP EVERY GIFT</text>
+    </view>
+
+    <!-- 诗意分隔 -->
+    <view class="poetic-divider">
+      <view class="dot"></view>
+      <view class="line"></view>
+      <view class="dot"></view>
+      <view class="line"></view>
+      <view class="dot"></view>
+    </view>
+
+    <!-- 标语 -->
+    <view class="slogan-zone">
+      <text class="slogan">记录每一份人情往来</text>
+    </view>
+
+    <!-- 登录 -->
+    <view class="login-zone">
+      <view class="btn-login" bindtap="onLogin">
+        <view class="btn-wechat">
+          <view class="wc-icon"></view>
+        </view>
+        <text class="btn-text">微信一键登录</text>
+      </view>
+    </view>
+
+    <!-- 底部 -->
+    <view class="footer-zone">
+      <text class="footer-promo">新用户享7天免费体验</text>
+      <view class="footer-redeem" bindtap="onRedeemCode">
+        <text class="redeem-text">兑换码</text>
+        <text class="redeem-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部渐变 -->
+  <view class="bottom-gradient"></view>
+</view>

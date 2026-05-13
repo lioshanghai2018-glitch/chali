@@ -1,0 +1,69 @@
+<view class="page">
+  <!-- 加载状态 -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在加载...</text>
+  </view>
+
+  <!-- 邀请内容 -->
+  <view class="invite-wrap" wx:elif="{{eventData}}">
+    <!-- 卡片 -->
+    <view class="invite-card">
+      <view class="card-glyph {{eventData.type === 'zang' ? 'glyph-white' : 'glyph-gold'}}">
+        {{eventData.type === 'zang' ? '奠' : (eventData.type === 'qing' ? '庆' : '囍')}}
+      </view>
+      <view class="card-title">{{eventData.name}}</view>
+      <view class="card-divider">
+        <view class="divider-line"></view>
+        <view class="divider-dot"></view>
+        <view class="divider-line"></view>
+      </view>
+      <view class="card-date">{{eventData.dateStr}}</view>
+      <view class="card-location">{{eventData.location}}</view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-btns">
+      <view class="action-btn share-btn" bindtap="onShare">
+        <text>分享给好友</text>
+      </view>
+      <view class="action-btn add-btn" bindtap="onAddToCalendar">
+        <text>添加到日历</text>
+      </view>
+    </view>
+
+    <!-- 底部 -->
+    <view class="footer">
+      <text class="footer-brand">查 礼</text>
+      <text class="footer-tip">记录每一份人情</text>
+    </view>
+  </view>
+
+  <!-- 无内容 -->
+  <view class="empty-wrap" wx:elif="{{!loading && !eventData}}">
+    <text class="empty-text">未找到邀请信息</text>
+    <view class="empty-btn" bindtap="goHome">
+      <text>返回首页</text>
+    </view>
+  </view>
+
+  <!-- 添加确认弹窗 -->
+  <view class="confirm-mask {{showAddConfirm ? 'show' : ''}}" bindtap="cancelAdd">
+    <view class="confirm-modal" catchtap="noop">
+      <view class="confirm-title">添加到日历</view>
+      <view class="confirm-content">
+        <text>确定将"</text>
+        <text class="confirm-name">{{eventData.name}}</text>
+        <text>"添加到您的宴席日历？</text>
+      </view>
+      <view class="confirm-actions">
+        <view class="confirm-btn cancel" bindtap="cancelAdd">
+          <text>取消</text>
+        </view>
+        <view class="confirm-btn confirm" bindtap="confirmAdd">
+          <text>确定</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

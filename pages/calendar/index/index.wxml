@@ -1,0 +1,142 @@
+<view class="page">
+  <!-- 标题 -->
+  <view class="page-header">
+    <text class="page-title">宴席日历</text>
+  </view>
+
+  <!-- 月历 -->
+  <view class="calendar-card card">
+    <!-- 月份切换 -->
+    <view class="month-header">
+      <view class="arrow-btn" bindtap="prevMonth">
+        <view class="arrow-left"></view>
+      </view>
+      <text class="month-title">{{currentYear}}年{{currentMonth}}月</text>
+      <view class="arrow-btn" bindtap="nextMonth">
+        <view class="arrow-right"></view>
+      </view>
+    </view>
+
+    <!-- 星期表头 -->
+    <view class="week-header">
+      <block wx:for="{{weeks}}" wx:key="index">
+        <text class="week-day">{{item}}</text>
+      </block>
+    </view>
+
+    <!-- 日期网格 -->
+    <view class="day-grid">
+      <block wx:for="{{days}}" wx:key="index">
+        <view class="day-cell {{item.hasBanquet ? 'has-banquet' : ''}}" bindtap="onDayTap" data-date="{{item.dateStr}}">
+          <text class="day-text">{{item.day}}</text>
+          <view class="banquet-dot" wx:if="{{item.hasBanquet}}"></view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 点击日期展开的宴席列表 -->
+    <view class="day-banquets" wx:if="{{selectedDate && selectedDateBanquets.length > 0}}">
+      <view class="day-banquet-item" wx:for="{{selectedDateBanquets}}" wx:key="id" bindtap="goSearchResult" data-name="{{item.name}}">
+        <text class="day-banquet-name">{{item.name}}</text>
+        <text class="day-banquet-type">{{getTypeName(item.type)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 即将到来 -->
+  <view class="upcoming-section">
+    <view class="section-title">即将到来</view>
+    <block wx:for="{{banquetList}}" wx:key="id">
+      <view class="feast-swipe-container">
+        <view class="feast-swipe-content"
+          style="transform: translateX({{item.translateX || 0}}rpx)"
+          bindtouchstart="onSwipeStart"
+          bindtouchmove="onSwipeMove"
+          bindtouchend="onSwipeEnd"
+          data-id="{{item.id}}"
+          data-index="{{index}}">
+          <view class="banquet-card {{item.diffDays <= 3 ? 'urgent' : 'warning'}}">
+            <view class="banquet-left">
+              <text class="banquet-name" bindtap="onShowDetail" data-id="{{item.id}}" data-name="{{item.name}}">{{item.name}}</text>
+              <text class="banquet-date">{{item.dateStr}}</text>
+              <text class="banquet-location">{{item.location}}</text>
+            </view>
+            <view class="banquet-actions">
+              <view class="search-btn" bindtap="goSearchResult" data-name="{{item.name}}">
+                <view class="search-icon"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="feast-swipe-delete" bindtap="onDeleteFeast" data-id="{{item.id}}" data-index="{{index}}" data-name="{{item.name}}">
+          <text class="swipe-delete-text">删除</text>
+        </view>
+      </view>
+    </block>
+    <view class="empty-upcoming" wx:if="{{banquetList.length === 0}}">
+      <text>暂无即将到来的宴席</text>
+    </view>
+  </view>
+
+  <!-- 添加宴席按钮 -->
+  <view class="add-btn" bindtap="toggleAddModal">
+    <view class="plus-icon">+</view>
+    添加宴席
+  </view>
+
+  <!-- 添加弹窗 -->
+  <view class="modal-mask {{showAddModal ? 'show' : ''}}" bindtap="toggleAddModal">
+    <view class="modal-content" catchtap="noop">
+      <view class="modal-title">添加宴席</view>
+      <view class="form-item">
+        <text class="form-label">姓名</text>
+        <input class="form-input" placeholder="输入姓名" value="{{addForm.name}}" bindinput="onNameInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">日期</text>
+        <picker class="date-picker" mode="date" bindchange="onDateChange">
+          <view class="picker-value">{{addForm.date || '选择日期'}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">时间</text>
+        <picker class="time-picker" mode="time" bindchange="onTimeChange">
+          <view class="picker-value">{{addForm.time || '选择时间'}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">地址</text>
+        <input class="form-input" placeholder="输入地址" value="{{addForm.location}}" bindinput="onLocationInput" />
+      </view>
+      <view class="modal-actions">
+        <view class="btn-cancel" bindtap="toggleAddModal">取消</view>
+        <view class="btn-confirm" bindtap="onAddConfirm">确认</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 宴席详情弹窗 -->
+  <view class="detail-modal-mask {{showDetailModal ? 'show' : ''}}" bindtap="closeDetailModal">
+    <view class="detail-modal" catchtap="noop">
+      <view class="detail-header">
+        <text class="detail-title">{{detailItem.name}}</text>
+      </view>
+      <view class="detail-content">
+        <view class="detail-row">
+          <text class="detail-label">时间</text>
+          <text class="detail-value">{{detailItem.dateStr}}</text>
+        </view>
+        <view class="detail-row" bindtap="onNavigate">
+          <text class="detail-label">地点</text>
+          <view class="detail-value location-value">
+            <text>{{detailItem.location}}</text>
+            <text class="nav-icon">导航 ›</text>
+          </view>
+        </view>
+      </view>
+      <view class="detail-footer">
+        <view class="btn-close" bindtap="closeDetailModal">关闭</view>
+      </view>
+    </view>
+  </view>
+</view>

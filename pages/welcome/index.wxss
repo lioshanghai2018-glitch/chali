@@ -1,0 +1,384 @@
+/* ============================================
+   查礼 - 欢迎页 V6 (Premium Design)
+   美学：新中式 + 书法意境 + 留白美学
+   ============================================ */
+
+page {
+  /* 温暖米色背景，层次渐变 */
+  --bg-base: #F5F0E8;
+  --bg-warm: #EDE6D8;
+  --navy: #2C3E50;
+  --navy-light: rgba(44, 62, 80, 0.6);
+  --navy-faint: rgba(44, 62, 80, 0.15);
+  --gold: #C9A96E;
+  --gold-light: #D4B97A;
+  --text-muted: rgba(44, 62, 80, 0.4);
+  --text-sub: rgba(44, 62, 80, 0.5);
+}
+
+/* ============================================
+   结构
+   ============================================ */
+
+.page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景纹理层 */
+.bg-texture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(ellipse at 30% 15%, var(--bg-warm) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 85%, var(--bg-warm) 0%, transparent 45%),
+    linear-gradient(165deg, #F8F5EF 0%, var(--bg-base) 40%, #EEE8DE 100%);
+}
+
+/* 装饰性几何 */
+.deco-geometric {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.geo-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1rpx solid var(--navy-faint);
+}
+
+.geo-1 {
+  width: 450rpx;
+  height: 450rpx;
+  top: -180rpx;
+  right: -120rpx;
+  opacity: 0.5;
+}
+
+.geo-2 {
+  width: 280rpx;
+  height: 280rpx;
+  bottom: -80rpx;
+  left: -80rpx;
+  opacity: 0.35;
+}
+
+.geo-line {
+  position: absolute;
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent, var(--navy-faint), transparent);
+  opacity: 0.4;
+}
+
+.geo-line-1 {
+  width: 200rpx;
+  top: 22%;
+  left: 8%;
+  transform: rotate(-8deg);
+}
+
+.geo-line-2 {
+  width: 150rpx;
+  bottom: 28%;
+  right: 12%;
+  transform: rotate(12deg);
+}
+
+/* ============================================
+   主内容区
+   ============================================ */
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 160rpx 60rpx 80rpx;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   Logo 书法区
+   ============================================ */
+
+.logo-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 56rpx;
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.logo-text {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 12rpx;
+}
+
+.char {
+  font-size: 108rpx;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 28rpx;
+  font-family: "KaiTi", "STKaiti", "楷体", "FangSong", "仿宋", "SimSun", serif;
+  /* 笔触阴影，模拟墨迹厚重感 */
+  text-shadow:
+    3rpx 3rpx 0 rgba(44, 62, 80, 0.1),
+    -1rpx -1rpx 0 rgba(44, 62, 80, 0.06);
+  /* 轻微倾斜，模拟手写 */
+  transform: skewX(-1deg);
+  /* 增加厚重感 */
+  font-smooth: antialiased;
+  -webkit-font-smoothing: antialiased;
+}
+
+.char-gap {
+  width: 36rpx;
+}
+
+/* 书法横线装饰 */
+.logo-stroke {
+  width: 160rpx;
+  height: 4rpx;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--gold) 20%,
+    var(--gold-light) 50%,
+    var(--gold) 80%,
+    transparent 100%
+  );
+  border-radius: 2rpx;
+  margin-bottom: 16rpx;
+  /* 飞白效果 */
+  filter: blur(0.5rpx);
+  opacity: 0.7;
+}
+
+.logo-en {
+  font-size: 13rpx;
+  color: var(--navy-light);
+  letter-spacing: 14rpx;
+  font-family: "Georgia", "Times New Roman", serif;
+  font-style: italic;
+  opacity: 0.5;
+}
+
+/* ============================================
+   诗意分隔线
+   ============================================ */
+
+.poetic-divider {
+  display: flex;
+  align-items: center;
+  margin-bottom: 48rpx;
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.dot {
+  width: 6rpx;
+  height: 6rpx;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.line {
+  width: 50rpx;
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent, var(--navy-faint), transparent);
+  margin: 0 12rpx;
+}
+
+/* ============================================
+   标语
+   ============================================ */
+
+.slogan-zone {
+  margin-bottom: 80rpx;
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.slogan {
+  font-size: 26rpx;
+  color: var(--navy-light);
+  letter-spacing: 8rpx;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-weight: 400;
+}
+
+/* ============================================
+   登录按钮
+   ============================================ */
+
+.login-zone {
+  width: 100%;
+  max-width: 540rpx;
+  margin-bottom: 80rpx;
+  animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.btn-login {
+  width: 100%;
+  height: 100rpx;
+  background: var(--navy);
+  border-radius: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 精致阴影 */
+  box-shadow:
+    0 4rpx 16rpx rgba(44, 62, 80, 0.12),
+    0 12rpx 40rpx rgba(44, 62, 80, 0.18);
+  transition: all 0.28s ease;
+}
+
+.btn-login:active {
+  transform: scale(0.97);
+  box-shadow:
+    0 2rpx 8rpx rgba(44, 62, 80, 0.1),
+    0 6rpx 24rpx rgba(44, 62, 80, 0.14);
+}
+
+.btn-wechat {
+  width: 44rpx;
+  height: 44rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10rpx;
+  margin-right: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 微信图标简化美学 */
+.wc-icon {
+  width: 30rpx;
+  height: 30rpx;
+  position: relative;
+}
+
+.wc-icon::before {
+  content: '';
+  position: absolute;
+  width: 26rpx;
+  height: 26rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.wc-icon::after {
+  content: '';
+  position: absolute;
+  top: 3rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 4rpx solid transparent;
+  border-right: 4rpx solid transparent;
+  border-top: 6rpx solid rgba(255, 255, 255, 0.9);
+}
+
+.btn-text {
+  font-size: 30rpx;
+  color: #FFF;
+  font-weight: 500;
+  letter-spacing: 3rpx;
+}
+
+/* ============================================
+   底部区域
+   ============================================ */
+
+.footer-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeInUp 0.8s ease-out 0.8s both;
+}
+
+.footer-promo {
+  font-size: 20rpx;
+  color: var(--text-muted);
+  letter-spacing: 1rpx;
+  margin-bottom: 28rpx;
+}
+
+.footer-redeem {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 32rpx;
+  border: 1rpx solid var(--navy-faint);
+  border-radius: 24rpx;
+  transition: all 0.22s ease;
+}
+
+.footer-redeem:active {
+  background: rgba(44, 62, 80, 0.04);
+  border-color: var(--gold);
+}
+
+.redeem-text {
+  font-size: 22rpx;
+  color: var(--text-sub);
+  letter-spacing: 4rpx;
+}
+
+.redeem-arrow {
+  font-size: 24rpx;
+  color: var(--gold);
+  margin-left: 10rpx;
+}
+
+/* ============================================
+   底部渐变
+   ============================================ */
+
+.bottom-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200rpx;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(201, 169, 110, 0.08) 60%,
+    rgba(201, 169, 110, 0.12) 100%
+  );
+  pointer-events: none;
+}
+
+/* ============================================
+   动画
+   ============================================ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.008);
+  }
+}

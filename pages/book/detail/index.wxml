@@ -1,0 +1,102 @@
+<view class="page">
+  <!-- 顶部信息 -->
+  <view class="book-header card">
+    <text class="book-title">{{book.title}}</text>
+    <text class="book-info">{{book.date}} · {{book.location}}</text>
+    <view class="book-stats">
+      <view class="stat-item">
+        <text class="stat-value">{{records.length}}</text>
+        <text class="stat-label">人数</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value amount-gold">¥{{book.total}}</text>
+        <text class="stat-label">总金额</text>
+      </view>
+    </view>
+    <view class="more-btn" bindtap="onMoreTap">
+      <view class="more-dot"></view>
+      <view class="more-dot"></view>
+      <view class="more-dot"></view>
+    </view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <view class="search-icon"></view>
+      <input class="search-input" placeholder="在这本簿里搜索..." value="{{searchValue}}" bindinput="onSearchInput" />
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="record-list card">
+    <view class="table-header">
+      <text class="col-index">序号</text>
+      <text class="col-name">姓名</text>
+      <text class="col-amount">金额</text>
+      <text class="col-remark">备注</text>
+    </view>
+    <block wx:for="{{records}}" wx:key="id">
+      <view class="table-row" bindtap="onRecordTap" data-record="{{item}}">
+        <text class="col-index">{{index + 1}}</text>
+        <text class="col-name">{{item.name}}</text>
+        <text class="col-amount amount-gold">¥{{item.amount}}</text>
+        <text class="col-remark">{{item.remark}}</text>
+      </view>
+    </block>
+    <view class="empty-records" wx:if="{{records.length === 0}}">
+      <text>暂无记录</text>
+    </view>
+  </view>
+
+  <!-- 底部补录按钮 -->
+  <view class="bottom-action">
+    <view class="btn-primary" bindtap="onAddRecord">补录</view>
+  </view>
+
+  <!-- 编辑弹窗 -->
+  <view class="edit-modal-mask {{showEditModal ? 'show' : ''}}" bindtap="closeEditModal">
+    <view class="edit-modal" catchtap="noop">
+      <view class="modal-header">
+        <text class="modal-title">编辑记录</text>
+        <view class="delete-btn" bindtap="onDeleteCurrentRecord">
+          <text>删除</text>
+        </view>
+      </view>
+      <view class="form-item">
+        <text class="form-label">姓名</text>
+        <input class="form-input" value="{{editRecord.name}}" bindinput="onEditName" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">金额</text>
+        <input class="form-input" type="digit" value="{{editRecord.amount}}" bindinput="onEditAmount" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">备注</text>
+        <input class="form-input" value="{{editRecord.remark}}" bindinput="onEditRemark" />
+      </view>
+      <view class="modal-actions">
+        <view class="btn-cancel" bindtap="closeEditModal">取消</view>
+        <view class="btn-confirm" bindtap="onSaveRecord">确认</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 更多操作弹窗 -->
+<view class="more-modal-mask {{showMoreModal ? 'show' : ''}}" bindtap="closeMoreModal">
+  <view class="more-modal" catchtap="noop">
+    <view class="more-item" bindtap="onExport">
+      <text>导出</text>
+    </view>
+    <view class="more-divider"></view>
+    <view class="more-item" bindtap="onEditBook">
+      <text>修改</text>
+    </view>
+    <view class="more-divider"></view>
+    <view class="more-item danger" bindtap="onDeleteBook">
+      <text>删除</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,85 @@
+<view class="page">
+  <view class="top-bar">
+    <view class="back-btn" bindtap="goBack">
+      <view class="back-arrow"></view>
+    </view>
+    <text class="page-title">会员中心</text>
+  </view>
+
+  <view class="content">
+    <!-- 唯一套餐：连续包月 -->
+    <view class="plan-card selected">
+      <view class="plan-header">
+        <text class="plan-name">连续包月</text>
+        <text class="plan-price">¥6.9</text>
+        <text class="plan-unit">/月</text>
+      </view>
+      <view class="plan-desc">微信自动续费，随时取消</view>
+    </view>
+
+    <!-- 会员权益 -->
+    <view class="section-title">会员权益</view>
+    <view class="benefits-list">
+      <view class="benefit-item">
+        <text class="benefit-icon">∞</text>
+        <view class="benefit-text">
+          <text class="benefit-title">无限簿册</text>
+          <text class="benefit-desc">随记随建不封顶</text>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">☁</text>
+        <view class="benefit-text">
+          <text class="benefit-title">云端备份</text>
+          <text class="benefit-desc">换手机数据不丢</text>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">✉</text>
+        <view class="benefit-text">
+          <text class="benefit-title">办事通知</text>
+          <text class="benefit-desc">生成邀请卡分享亲友</text>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">♦</text>
+        <view class="benefit-text">
+          <text class="benefit-title">宴席提醒</text>
+          <text class="benefit-desc">提前提醒不忘随礼</text>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">☰</text>
+        <view class="benefit-text">
+          <text class="benefit-title">人情账本</text>
+          <text class="benefit-desc">跨簿统计回礼有数</text>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">🎤</text>
+        <view class="benefit-text">
+          <text class="benefit-title">语音查礼</text>
+          <text class="benefit-desc">说句话就能查记录</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 兑换码 -->
+    <view class="redeem-card">
+      <view class="redeem-title">兑换码</view>
+      <view class="redeem-input-wrap">
+        <input class="redeem-input" placeholder="请输入兑换码" value="{{redeemCode}}" bindinput="onRedeemInput" />
+        <view class="redeem-btn" bindtap="onRedeem">兑换</view>
+      </view>
+    </view>
+
+    <!-- 立即开通按钮 -->
+    <view class="bottom-action">
+      <view class="btn-primary" bindtap="onSubscribe">
+        <text>立即开通</text>
+      </view>
+    </view>
+
+    <text class="agreement-text">开通即同意《会员服务协议》</text>
+  </view>
+</view>

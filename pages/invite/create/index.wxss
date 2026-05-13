@@ -1,0 +1,525 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  padding-bottom: 120rpx;
+  background: var(--color-bg);
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.back-btn {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-arrow {
+  width: 20rpx;
+  height: 20rpx;
+  border-left: 4rpx solid var(--color-text);
+  border-bottom: 4rpx solid var(--color-text);
+  transform: rotate(45deg);
+}
+
+.page-title {
+  flex: 1;
+  font-size: 34rpx;
+  font-weight: bold;
+  color: var(--color-text);
+  text-align: center;
+  margin-right: 64rpx;
+}
+
+.section {
+  margin-bottom: 36rpx;
+}
+
+.section-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 16rpx;
+}
+
+/* 类型选择 - 4列横排 */
+.type-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12rpx;
+}
+
+.type-card {
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 24rpx 8rpx;
+  text-align: center;
+  border: 2rpx solid #E8E8E8;
+  transition: all 0.25s;
+}
+
+.type-card.selected {
+  background: #2C3E50;
+  border-color: #2C3E50;
+}
+
+.type-glyph {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+  color: #2C3E50;
+}
+
+.type-card.selected .type-glyph {
+  color: #C9A96E;
+}
+
+.type-sub {
+  display: block;
+  font-size: 18rpx;
+  color: #999;
+}
+
+.type-card.selected .type-sub {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* 表单 - 下划线样式 */
+.form-card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 32rpx 24rpx;
+}
+
+.form-item {
+  margin-bottom: 28rpx;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  display: block;
+  font-size: 24rpx;
+  color: var(--color-text-sub);
+  margin-bottom: 12rpx;
+}
+
+.optional {
+  color: #CCC;
+}
+
+.form-input {
+  width: 100%;
+  border: none;
+  border-bottom: 2rpx solid #E8E8E8;
+  border-radius: 0;
+  padding: 12rpx 0;
+  font-size: 30rpx;
+  background: transparent;
+}
+
+.form-input:focus {
+  border-bottom-color: #2C3E50;
+}
+
+.form-row {
+  display: flex;
+  gap: 24rpx;
+}
+
+.form-item.half {
+  flex: 1;
+}
+
+.date-picker,
+.time-picker {
+  border: none;
+  border-bottom: 2rpx solid #E8E8E8;
+  border-radius: 0;
+  padding: 12rpx 0;
+  background: transparent;
+}
+
+.picker-value {
+  font-size: 30rpx;
+  color: var(--color-text);
+}
+
+/* 生成预览按钮 */
+.preview-btn {
+  background: linear-gradient(135deg, #2C3E50, #34495E);
+  border-radius: 12rpx;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24rpx;
+}
+
+.preview-btn-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FFFFFF;
+}
+
+/* 预览弹窗 */
+.preview-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0);
+  z-index: 1000;
+  pointer-events: none;
+  transition: background 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-mask.show {
+  background: rgba(0, 0, 0, 0.7);
+  pointer-events: auto;
+}
+
+.preview-modal {
+  width: 92%;
+  max-width: 700rpx;
+  background: #FAF7F2;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  transform: scale(0.85);
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.preview-mask.show .preview-modal {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.preview-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.preview-close {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.close-line {
+  position: absolute;
+  width: 36rpx;
+  height: 3rpx;
+  background: #999;
+  border-radius: 2rpx;
+}
+
+.close-line.rotate {
+  transform: rotate(90deg);
+}
+
+/* ============================================
+   邀请卡片 - 极简中式
+   ============================================ */
+
+.invite-card {
+  border-radius: 16rpx;
+  padding: 60rpx 40rpx;
+  margin-bottom: 24rpx;
+  text-align: center;
+}
+
+/* 囍 - 喜事：深红背景 */
+.invite-card.type-xi {
+  background: linear-gradient(145deg, #8B2323 0%, #6B1C1C 100%);
+}
+
+/* 庆 - 庆事：藏蓝背景 */
+.invite-card.type-qing {
+  background: linear-gradient(145deg, #2C3E50 0%, #1A2533 100%);
+}
+
+/* 聚 - 聚会：藏蓝背景 */
+.invite-card.type-ju {
+  background: linear-gradient(145deg, #2C3E50 0%, #1A2533 100%);
+}
+
+/* 葬 - 丧事：白色背景 */
+.invite-card.type-zang {
+  background: #F5F5F5;
+}
+
+/* 类型字 */
+.card-glyph {
+  font-size: 80rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.card-glyph.glyph-gold {
+  color: #C9A96E;
+}
+
+.card-glyph.glyph-white {
+  color: #666;
+}
+
+/* 事由 */
+.card-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  letter-spacing: 8rpx;
+  margin-bottom: 28rpx;
+}
+
+.type-xi .card-title,
+.type-qing .card-title,
+.type-ju .card-title {
+  color: #FFFFFF;
+}
+
+.type-zang .card-title {
+  color: #333;
+}
+
+/* 分隔线 */
+.card-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  margin-bottom: 28rpx;
+}
+
+.divider-line {
+  width: 80rpx;
+  height: 1rpx;
+}
+
+.type-xi .divider-line,
+.type-qing .divider-line,
+.type-ju .divider-line {
+  background: rgba(201, 169, 110, 0.4);
+}
+
+.type-zang .divider-line {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.divider-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+}
+
+.type-xi .divider-dot,
+.type-qing .divider-dot,
+.type-ju .divider-dot {
+  background: rgba(201, 169, 110, 0.5);
+}
+
+.type-zang .divider-dot {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* 日期 */
+.card-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.date-year {
+  font-size: 22rpx;
+  margin-bottom: 4rpx;
+}
+
+.date-main {
+  font-size: 44rpx;
+  font-weight: bold;
+  letter-spacing: 6rpx;
+}
+
+.type-xi .date-year,
+.type-qing .date-year,
+.type-ju .date-year {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.type-xi .date-main,
+.type-qing .date-main,
+.type-ju .date-main {
+  color: #FFFFFF;
+}
+
+.type-zang .date-year {
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.type-zang .date-main {
+  color: #333;
+}
+
+/* 时间 */
+.card-time {
+  font-size: 26rpx;
+  margin-bottom: 16rpx;
+}
+
+.type-xi .card-time,
+.type-qing .card-time,
+.type-ju .card-time {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.type-zang .card-time {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+/* 地点 */
+.card-location {
+  font-size: 26rpx;
+  margin-bottom: 32rpx;
+}
+
+.type-xi .card-location,
+.type-qing .card-location,
+.type-ju .card-location {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.type-zang .card-location {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* 祝福语 */
+.card-wish {
+  font-size: 24rpx;
+  margin-bottom: 24rpx;
+  letter-spacing: 2rpx;
+}
+
+.type-xi .card-wish,
+.type-qing .card-wish,
+.type-ju .card-wish {
+  color: rgba(201, 169, 110, 0.85);
+}
+
+.type-zang .card-wish {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+/* 底部品牌 */
+.card-footer {
+  padding-top: 24rpx;
+}
+
+.type-xi .card-footer,
+.type-qing .card-footer,
+.type-ju .card-footer {
+  border-top: 1rpx solid rgba(201, 169, 110, 0.15);
+}
+
+.type-zang .card-footer {
+  border-top: 1rpx solid rgba(0, 0, 0, 0.1);
+}
+
+.footer-brand {
+  font-size: 22rpx;
+  letter-spacing: 6rpx;
+}
+
+.type-xi .footer-brand,
+.type-qing .footer-brand,
+.type-ju .footer-brand {
+  color: rgba(201, 169, 110, 0.45);
+}
+
+.type-zang .footer-brand {
+  color: rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   底部操作区
+   ============================================ */
+
+.action-area {
+  display: flex;
+  gap: 12rpx;
+}
+
+.action-btn {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E8E8E8;
+}
+
+.action-btn.action-primary {
+  background: #2C3E50;
+  border-color: #2C3E50;
+}
+
+.action-icon-wechat::before {
+  content: '微信';
+  font-size: 22rpx;
+}
+
+.action-icon-save::before {
+  content: '存';
+  font-size: 22rpx;
+}
+
+.action-icon-copy::before {
+  content: '复';
+  font-size: 22rpx;
+}
+
+.action-btn-text {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #2C3E50;
+}
+
+.action-primary .action-btn-text {
+  color: #FFFFFF;
+}
+
+/* 隐藏的 Canvas */
+.hidden-canvas {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 600px;
+  height: 800px;
+}

@@ -1,0 +1,64 @@
+<view class="page">
+  <!-- 顶部 -->
+  <view class="top-bar">
+    <view class="back-btn" bindtap="navigateBack">
+      <view class="back-arrow"></view>
+    </view>
+    <text class="page-title">识别结果</text>
+    <text class="result-count">共{{results.length}}条</text>
+  </view>
+
+  <!-- 提示 -->
+  <view class="tip-bar">
+    <text class="tip-text">来自 {{photoCount}} 张照片</text>
+  </view>
+
+  <!-- 结果列表 -->
+  <view class="result-list card">
+    <block wx:for="{{results}}" wx:key="id">
+      <view class="result-row">
+        <text class="result-name">{{item.name}}</text>
+        <text class="result-amount">¥{{item.amount}}</text>
+        <view class="edit-btn" bindtap="onEdit" data-index="{{index}}">
+          <view class="pen-icon"></view>
+        </view>
+        <view class="delete-btn" bindtap="onDelete" data-index="{{index}}">
+          <view class="delete-icon">
+            <view class="delete-line"></view>
+            <view class="delete-line rotated"></view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 添加漏掉的按钮 -->
+  <view class="add-missed-btn" bindtap="onAddMissed">
+    <view class="plus-icon">+</view>
+    <text>添加漏掉的</text>
+  </view>
+
+  <!-- 底部保存按钮 -->
+  <view class="bottom-action">
+    <view class="btn-primary" bindtap="onSave">保存到{{selectedBook.title}}</view>
+  </view>
+
+  <!-- 编辑弹窗 -->
+  <view class="edit-modal-mask {{showEditModal ? 'show' : ''}}" bindtap="closeEditModal">
+    <view class="edit-modal" catchtap="noop">
+      <view class="modal-title">编辑记录</view>
+      <view class="form-item">
+        <text class="form-label">姓名</text>
+        <input class="form-input" value="{{editName}}" bindinput="onNameInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">金额</text>
+        <input class="form-input" type="digit" value="{{editAmount}}" bindinput="onAmountInput" />
+      </view>
+      <view class="modal-actions">
+        <view class="btn-cancel" bindtap="closeEditModal">取消</view>
+        <view class="btn-confirm" bindtap="onEditConfirm">确认</view>
+      </view>
+    </view>
+  </view>
+</view>

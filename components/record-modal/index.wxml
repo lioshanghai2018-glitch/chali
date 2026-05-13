@@ -1,0 +1,28 @@
+<view class="modal-mask {{show ? 'show' : ''}}" bindtap="onMaskTap">
+  <view class="modal-content" catchtap="noop">
+    <view class="modal-title">选择录入方式</view>
+    <view class="modal-options">
+      <view class="option-item" bindtap="goPhoto">
+        <view class="option-icon icon-camera">
+          <view class="camera-body"></view>
+          <view class="camera-lens"></view>
+        </view>
+        <text class="option-text">拍照录入</text>
+      </view>
+      <view class="option-item" bindtap="goManual">
+        <view class="option-icon icon-edit">
+          <view class="pen-body"></view>
+          <view class="pen-tip"></view>
+        </view>
+        <text class="option-text">手动录入</text>
+      </view>
+      <view class="option-item" bindtap="goVoice">
+        <view class="option-icon icon-voice">
+          <view class="mic-body"></view>
+          <view class="mic-stand"></view>
+        </view>
+        <text class="option-text">语音录入</text>
+      </view>
+    </view>
+  </view>
+</view>

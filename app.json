@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/welcome/index",
+    "pages/index/index/index",
+    "pages/record/gift/index",
+    "pages/search/result/index",
+    "pages/record/photo/index",
+    "pages/record/ocr-result/index",
+    "pages/record/manual/index",
+    "pages/record/voice/index",
+    "pages/book/detail/index",
+    "pages/book/overview/index",
+    "pages/invite/create/index",
+    "pages/invite/index",
+    "pages/calendar/index/index",
+    "pages/user/index/index",
+    "pages/user/privacy/index",
+    "pages/user/membership/index",
+    "pages/user/invite/index",
+    "pages/welcome/redeem/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#2C3E50",
+    "navigationBarTitleText": "查礼",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F8F6F2"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999999",
+    "selectedColor": "#2C3E50",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index/index",
+        "text": "查礼"
+      },
+      {
+        "pagePath": "pages/user/index/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

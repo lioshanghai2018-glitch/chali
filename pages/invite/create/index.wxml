@@ -1,0 +1,140 @@
+<view class="page">
+  <!-- 顶部导航 -->
+  <view class="top-bar">
+    <view class="back-btn" bindtap="onBack">
+      <view class="back-arrow"></view>
+    </view>
+    <text class="page-title">办事通知</text>
+  </view>
+
+  <!-- 选择事件类型 -->
+  <view class="section">
+    <text class="section-label">选择事件类型</text>
+    <view class="type-cards">
+      <view class="type-card {{eventType === 'xi' ? 'selected' : ''}}" bindtap="onEventTypeSelect" data-type="xi">
+        <text class="type-glyph">囍</text>
+        <text class="type-sub">婚/订</text>
+      </view>
+      <view class="type-card {{eventType === 'qing' ? 'selected' : ''}}" bindtap="onEventTypeSelect" data-type="qing">
+        <text class="type-glyph">庆</text>
+        <text class="type-sub">寿/满月/升学/乔迁</text>
+      </view>
+      <view class="type-card {{eventType === 'ju' ? 'selected' : ''}}" bindtap="onEventTypeSelect" data-type="ju">
+        <text class="type-glyph">聚</text>
+        <text class="type-sub">家宴/聚会</text>
+      </view>
+      <view class="type-card {{eventType === 'zang' ? 'selected' : ''}}" bindtap="onEventTypeSelect" data-type="zang">
+        <text class="type-glyph">奠</text>
+        <text class="type-sub">丧/追悼</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 填写信息 -->
+  <view class="section">
+    <text class="section-label">填写信息</text>
+    <view class="form-card">
+      <view class="form-item">
+        <text class="form-label">事由</text>
+        <input class="form-input" placeholder="如：张三八十大寿、李四乔迁之喜" value="{{eventName}}" bindinput="onEventNameInput" />
+      </view>
+      <view class="form-row">
+        <view class="form-item half">
+          <text class="form-label">日期</text>
+          <picker class="date-picker" mode="date" bindchange="onDateChange">
+            <view class="picker-value">{{date || '选择日期'}}</view>
+          </picker>
+        </view>
+        <view class="form-item half">
+          <text class="form-label">时间</text>
+          <picker class="time-picker" mode="time" bindchange="onTimeChange">
+            <view class="picker-value">{{time || '选择时间'}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="form-item">
+        <text class="form-label">地点</text>
+        <input class="form-input" placeholder="输入酒店名称或地址" value="{{location}}" bindinput="onLocationInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">备注 <text class="optional">(选填)</text></text>
+        <input class="form-input" placeholder="补充说明" value="{{remark}}" bindinput="onRemarkInput" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 生成预览按钮 -->
+  <view class="preview-btn" bindtap="onPreview">
+    <text class="preview-btn-text">生成邀请卡片</text>
+  </view>
+
+  <!-- 预览弹窗 -->
+  <view class="preview-mask {{showPreview ? 'show' : ''}}" bindtap="closePreview">
+    <view class="preview-modal" catchtap="noop">
+      <view class="preview-header">
+        <text class="preview-title">邀请卡片预览</text>
+        <view class="preview-close" bindtap="closePreview">
+          <view class="close-line"></view>
+          <view class="close-line rotate"></view>
+        </view>
+      </view>
+
+      <!-- 邀请卡片 - 极简中式 -->
+      <view class="invite-card type-{{generatedCard.type}}" wx:if="{{generatedCard}}">
+        <!-- 类型字 -->
+        <view class="card-glyph {{generatedCard.type === 'zang' ? 'glyph-white' : 'glyph-gold'}}">
+          {{generatedCard.typeLabel}}
+        </view>
+
+        <!-- 事由 -->
+        <view class="card-title">{{generatedCard.eventName}}</view>
+
+        <!-- 分隔线 -->
+        <view class="card-divider">
+          <view class="divider-line"></view>
+          <view class="divider-dot"></view>
+          <view class="divider-line"></view>
+        </view>
+
+        <!-- 日期 -->
+        <view class="card-date">
+          <text class="date-year">{{generatedCard.date.yearStr}}</text>
+          <text class="date-main">{{generatedCard.date.full}}</text>
+        </view>
+
+        <!-- 时间 -->
+        <view class="card-time">{{generatedCard.time}}开席</view>
+
+        <!-- 地点 -->
+        <view class="card-location">{{generatedCard.location}}</view>
+
+        <!-- 祝福语 -->
+        <view class="card-wish" wx:if="{{generatedCard.showWish}}">{{generatedCard.wish}}</view>
+
+        <!-- 底部品牌 -->
+        <view class="card-footer">
+          <text class="footer-brand">查 礼</text>
+        </view>
+      </view>
+
+      <!-- 底部操作区 -->
+      <view class="action-area">
+        <view class="action-btn action-primary" bindtap="onShare">
+          <text class="action-icon-wechat"></text>
+          <text class="action-btn-text">发送给好友</text>
+        </view>
+        <view class="action-btn" bindtap="onSaveImage">
+          <text class="action-icon-save"></text>
+          <text class="action-btn-text">保存图片</text>
+        </view>
+        <view class="action-btn" bindtap="onCopyText">
+          <text class="action-icon-copy"></text>
+          <text class="action-btn-text">复制文字</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Canvas 用于生成图片 -->
+  <canvas canvas-id="inviteCanvas" class="hidden-canvas" />
+</view>
